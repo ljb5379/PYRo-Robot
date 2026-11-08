@@ -10,6 +10,7 @@
 #include "pyro_nav.h"
 #include "pyro_aim.h"
 #include "pyro_core_config.h"
+#include "DM_IMU_L1.h"
 // #if BOARD == GIMBAL_BOARD
 
 // #elif BOARD == CHASSIS_BOARD
@@ -26,7 +27,7 @@ extern "C"
     can_drv_t *can3_drv;
     ins_drv_t *ins_drv;
     ins_config_t ins_cfg;
-
+    ins_config_t ins_cfg1;
 
     void pyro_init_thread(void *argument)
     {
@@ -36,10 +37,14 @@ extern "C"
         can2_drv = &bsp_can::get_can2();
         can3_drv = &bsp_can::get_can3();
         pyro::bsp_can::init_all();
+        ins_cfg.direct = ins_config_t::imu_direct_t::DIRECT_2;
         
-        ins_drv = ins_drv_t::get_instance();
-        ins_cfg.direct = ins_config_t::imu_direct_t::DIRECT_2;  // 根据实际安装方向选择 1-8
-        ins_drv->init(ins_cfg);
+
+        ins_key bmikey = {.imu_id = 0, .imu_source = imu_source_t::BMI088};
+        ins_drv = ins_drv_t::get_instance(bmikey);
+        //ins_cfg.direct = ins_config_t::imu_direct_t::DIRECT_2;  // 根据实际安装方向选择 1-8
+        imu_base_t *imu_drv1 = &BMI088_driver_t::get_instance();
+        ins_drv->init(ins_cfg,imu_drv1);
        
 
 
@@ -86,6 +91,19 @@ extern "C"
         NAV_UART.reset(115200, UART_WORDLENGTH_8B,
                                             UART_STOPBITS_1, UART_PARITY_NONE); // TODO 用户填实际串口/波特率（与 uart_comm.cpp 的 get_instance 保持一致）
         NAV_UART.enable_rx_dma();
+
+#endif
+#define imu_can 1
+#ifdef imu_can
+        ins_key dm_imukey = {.imu_id = 0, .imu_source = imu_source_t::DM_IMU_L1};
+        ins_drv_t *dm_ins = pyro::ins_drv_t::get_instance(dm_imukey);
+        ins_cfg1.g_norm =    9.77556705f;
+        ins_cfg1.gx_offset = -0.000402858335f;
+        ins_cfg1.gy_offset = 0.000902342435f;
+        ins_cfg1.gz_offset = 0.00338544487f;
+        ins_cfg1.direct = ins_config_t::imu_direct_t::DIRECT_1;
+        imu_base_t *imu_drv2 = new dm_imu_l1_drv_t(0x22,0x22,pyro::bsp_can::can1);
+        dm_ins->init(ins_cfg1,imu_drv2);
 
 #endif
 

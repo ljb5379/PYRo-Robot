@@ -6,6 +6,7 @@
 #include "pyro_jcom.h"
 #include "pyro_bsp_uart.h"
 
+float imutest[3];
 
 
 
@@ -24,7 +25,7 @@ imu_min = curr_imu_pos - curr_motor_pos + motor_min;
 namespace pyro{
 
     
-
+ins_key bmi_imukey = {.imu_id = 0, .imu_source = imu_source_t::DM_IMU_L1};
 
     float low_pass_filter(float input, float *prev_output, float alpha)
 {
@@ -80,9 +81,11 @@ namespace pyro{
 
     //    2. 读取 IMU 数据作为底盘姿态反馈
     float raw_yaw, raw_pitch, raw_roll;
-    ins_drv_t::get_instance()->get_rads_n(&raw_yaw, &raw_pitch, &raw_roll);
+    ins_drv_t::get_instance(bmi_imukey)->get_rads_n(&raw_yaw, &raw_pitch, &raw_roll);
 
-
+        imutest[0]=raw_yaw;
+        imutest[1]=raw_pitch;
+        imutest[2]=raw_roll;
     // raw_pitch -= PITCH_OFFSET_RAD;
     // raw_roll  -= ROLL_OFFSET_RAD;
 

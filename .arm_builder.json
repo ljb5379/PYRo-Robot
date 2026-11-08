@@ -1,10 +1,29 @@
 {
   "cfg_path": "C:\\Users\\ljb\\AppData\\Roaming\\EmbeddedTool\\user_configs\\stm32g4_daplink .cfg",
   "flash_mode": "Run",
-  "cmake_options": "-DROBOT_ID=1",
-  "backend_type": "PyOCD",
+  "cmake_options": "-DROBOT_ID=5",
+  "backend_type": "OpenOCD",
   "target_type": "stm32h723xx",
   "svd_path": "",
   "build_type": "Debug",
-  "breakpoints": []
+  "breakpoints": [
+    {
+      "addr": 134291084,
+      "label": "pyro_sentry_gimbal.cpp:88",
+      "condition": "",
+      "enabled": true,
+      "hit_count": 0,
+      "source_file": "E:\\work\\pyrowork\\project\\imu-test\\Robot\\Sentry\\Gimbal\\pyro_sentry_gimbal.cpp",
+      "source_line": 88
+    },
+    {
+      "addr": 134291048,
+      "label": "pyro_sentry_gimbal.cpp:84",
+      "condition": "",
+      "enabled": true,
+      "hit_count": 0,
+      "source_file": "E:\\work\\pyrowork\\project\\imu-test\\Robot\\Sentry\\Gimbal\\pyro_sentry_gimbal.cpp",
+      "source_line": 84
+    }
+  ]
 }

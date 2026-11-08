@@ -171,7 +171,7 @@ void gimbal_dr16andaim2cmd()                                //  自瞄 + 遥控�
         gimbal_cmd_ptr->delta_pitch = -vrc.axes.ry * 0.004f;
         gimbal_cmd_ptr->delta_yaw   = -vrc.axes.rx * 0.006f;
         gimbal_cmd_ptr->auto_mode = false;
-        gimbal_cmd_ptr->small_yaw_mode = 0;
+        gimbal_cmd_ptr->small_yaw_mode = 1;
         
         return;
 
